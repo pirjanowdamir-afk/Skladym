@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+    <title>Умный Склад — Система учёта товаров</title>
+
+    <!-- PWA: manifest (icons embedded as base64, no external dependency) -->
+    <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogItCj0LzQvdGL0Lkg0KHQutC70LDQtCDigJQg0KHQuNGB0YLQtdC80LAg0YPRh9GR0YLQsCDRgtC+0LLQsNGA0L7QsiIsICJzaG9ydF9uYW1lIjogItCh0LrQu9Cw0LQiLCAiZGVzY3JpcHRpb24iOiAi0KPRh9GR0YIg0L7RgdGC0LDRgtC60L7Qsiwg0L/RgNC40YXQvtC0L9GA0LDRgdGF0L7QtCDQuCDQsNC90LDQu9C40YLQuNC60LAg0YHQutC70LDQtNCwIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdC1wcmltYXJ5IiwgImJhY2tncm91bmRfY29sb3IiOiAiIzBmMTcyYSIsICJ0aGVtZV9jb2xvciI6ICIjMTBiOTgxIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBTUFBQUFEQUNBWUFBQUJTM0d3SEFBQUdwa2xFUVZSNG5PM2RPWGJiTUJTRlljb252VXZ2d1J0eWw4VzV5NGE4QjVkZWdWTEV6R0VVRGhqZUJMei9LM05za1NMdkJVQ0trVzlMTU04dnIzZnZmWUNlcjgrUG0vYytiTG51REdISHN2aVd3bnpEaEI1bnJNdGd0akdDanhwV1JWRGZDTUZIRCswaXFMMDR3WWNrclNLSXZ5akJoeWJwSWp4SnZoamhoemJwakltMGllRERnOFJzMEQwREVINTRrY2hlVndFSVA3ejFackM1QUlRZlVmUmtzYWtBaEIvUnRHYXl1Z0NFSDFHMVpMT3FBSVFmMGRWbXRMZ0FoQitqcU1scVVRRUlQMFpUbXRuTEFoQitqS29rdTZLUFFnQ2pPUzBBb3o5R2Q1WGh3d0lRZnN6aUxNcy9MSGRFMHUzOXpYc1hzSEgvK2N0N0Y1cnNQazBYY2ZRbjhHT0pXSWk5cDBmREY0RGdqeTFTRVlvS0VDSDhoSDVPRWNyd1dJSnd0MEVKLzd3aW50dC8ydUE1K2tjOE9ORGpPUnRzWjRFUU13RGh6eWZLT2Y5YkFLL1JQOHFCZ0QydmM3L051dXNNUVBqaG5RRzNBbmkvY2NUaG1ZV25aYkZmL2hCK1BMTE94SnA1OHhtQThPT0lSelpNQzBENGNjVTZJMllGSVB3b1pabVZFSjhEQUY1dUZoZkFqUDVvWWZGcHNmb01RUGpSeWlJN0xJR1FHZ1ZBYXFvRllQbURYdG9aWWdaQWFtb0ZZUFNIRk0wc01RTWdOUXFBMUNnQVVsTXBBT3QvU05QSzFMRGZERGVEN1VmOURCbytLSUNEdldkYzFuK2pDTGE0QmtCcUZNRFkxUk9PRWI0OUxSTUtZS2cwM0pUQURnVXdVaHZxKzg5ZkZNRUFCVERRRTJSS29Jc0NLSk1JTUNYUVF3R1VTQzloS0lFT0NxQkFLNnhjRjhpakFNSXNBa29KNUZBQVFaYkJwQVF5S0lBQXI2VUpKZWhIQVRyVmhQRDIvaWIrckE4bDZFTUJPdFNHditabmEzNmVpK04yRktDUlZ2aDdmbzhTMUtNQWxXcEgyOTRsRHlYUVJRRXFlSzMzS1lFZUNsREljdFNYZUUydUM4cFFnQUxlNGQrK05yT0JMQXB3d25xOXI3VWRTbkNNQWh6d3ZyOWZzczBhbEdBZkJkZ1JjZFNYMkRiWEJmK2pBQTlHQ2Y5Mkg1Z04ybEdBYjFIWCs2VW9RUnNLc01SZjc1ZWlCUFhTRjJEa1VYOFBKYWlUdWdDemhYL0Z3M1RsVWhaZzlQVitLV2FEYStrS01NdDZ2eFFsT0plcUFCbEcvVDJVNE5qMDN3N2RjakpuQ3YvcTl2NVdkU3l5ZkZ2MTdmbmw5Uzcrb2dFT1dxWlJ6TUtzNXpUVkVnaDROR1VCR1AzbHpYcE1weXdBVUlvQ0lEVUtnTlFvQUZLakFFaHQrZy9DOW5qZjA3NjZvK0sxZjdQZTZUbkRESURVS0FCU293QklqUUlnTlFxQTFDZ0FVcU1BU0kwQ0lEVUtnTlFvQUZLakFFaU5BaUExQ29EVUtBQlNvd0JJalFJZ05RcUExQ2dBVXFNQVNJMENJRFVLZ05Rb0FGS2pBRWlOQWlDMWxGK001U1hqRjA5Rnh3eGdwUGJQRTFFV0d4VEFRR3VZS1lFK0NxQ3NOOFNVUUJjRlVDSzVqS0VFZWlpQUFvM0FjbDJnZ3dJSTAvNUw5SlJBRmdVUTFQcVg2Q21CSHdvZ29IWjVzaGQ0U3VDREFuU1NYUEpRQW5zVW9FUHZxSC8wY3pWRjRPSzREd1ZvcEJIK250K2hCRzBvUUNXSjliN1c3MUtDZWhTZ2d2WXR6cVBYcVVFSjZsQ0FRbGFqdnNUcmNWMVFqZ0lVOEF6LzluV1pEZVJSZ0JPVzYzMnRiVkNDY3hUZ2dNZDZ2Mlo3TlNqQk1RcXdJOXFvTDdGZHJndjJVWUFISTRSL3UzMW1nejRVNEZ2RTlYNHBTdENPQWl5eDEvdWxLRUdiOUFVWWRkVGZRd25xcFM3QVRPRmY4VEJkblpRRkdIbTlYNHJab0V6S0FwU0t1dDR2TmZLK1c2RUFCMllKenl6dlF3c0YyREZiYUdaN1A1SW93SU5ad3pMNmNrNExCZmlXSlNBWjNtTU5DckRrQzBXMjkzc21mUUd5aGlIciszNlV1Z0RaUTVCbDJYY21iUUd5bi9pdHpNZENwUURlbnlwZW5kRE1KL3hJOUdPbWxhbTBNd0N3TEJQL2piQjF4TnFPSE42aldIUVpqOW0wQlZqTmZnSTFaRHBtYWtzZzcrc0F6RU16UzF3RElEWFZBakFMb0pkMmhwZ0JrQm9GUUdycUJXQVpoRllXMlhuNit2eTRhVytFRXFDV1JXYStQajl1TElHUW1sa0JtQVZReWpJcnBqTUFKY0FWNjR5WUw0RW9BWTU0Wk9OcFdmNWNERmh1bEJMZ2tYVW0xc3k3WFFSVEFxdzhzK0I2RjRnU3dEc0Rmd3RndlF4YWVSOEErUEU2OTl1c2gvZ2NnQkxrRStXYy96ZnFQNys4M2oxMlpKWHBQMk5rNUIzOHg1Vk9pQmxneS9zQVFVL0VjN3U3N3ZlZUJiYVlFY1lXS2ZSNzE3bmhDN0NpQ0dPSkZQeFZjUUdXSldZSnRpaEVMQkVEdjNWMGwzUFlBZ0Examdwd2VCSHM5YmtBSU8wc3k2ZDNnU2dCUm5lVjRYQzNRUUZMbHdWZ0ZzQ29TckpiTkFOUUFveW1OTFBGU3lCS2dGSFVaTFhxR29BU0lMcmFqRlpmQkZNQ1JOV1N6YWE3UUpRQTBiUm1zdmsyS0NWQUZEMVo3UG9jZ0JMQVcyOEd1ejhJb3dUd0lwRTkwZkR5QUIwc1NBNjZvbzlDTUJ0QW0zVEcxQUxMYkFCSldvT3Irb2hORWRCRGUxVmh0bVNoQ0toaHRadzJYN05UQkp5eHZvNTB2V2lsREZnVzM1c240ZTdhVUlxNVJidFQrQnY4WnVycHVzNjRNQUFBQUFCSlJVNUVya0pnZ2c9PSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn0sIHsic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBZ0FBQUFJQUNBWUFBQUQwZU5UNkFBQVYxa2xFUVZSNG5PM2RRWExqTmhvRllEcVZmWmE1UXk3VXV6NWM3L3BDdVVPV09VSFB3dkZZN3Baa2lnS0JCL3pmVnpXYnFja1VDVUwvZXdabDUyVWowaDkvL3ZWajlEVUF0UER2UDMrL2pMNEdmdVdoRENMZ0FWNHBDR05ZOUE2RVBjQmpsSUx6V2VBVENIeUF0aFNDOWl4b0F3SWZvQytGNEhrVzhDQ2hENUJCR1RqR29qMUE2QU5rVXdiMnMxQ2ZFUG9BYzFJRzdyTTROd2grZ0RVb0F0ZFpsQXRDSDJCdHlzQTdDN0VKZm9CcUZJSGlCVUR3QTlSV3VRaVV2SEhCRDhDbGlrV2cxQTBMZmdEdXFWUUVTdHlvNEFmZ0VSV0t3RytqTCtCc3doK0FSMVhJam1VYlRvV0hCOEQ1VmowTldPNm1CRDhBWjFpdENDejFDa0Q0QTNDVzFUSm1pVGF6MmtNQklOc0twd0hUbndBSWZ3QjZXeUY3cGk0QUt6d0FBT1kwZXdaTmVZUXgrNklEc0pZWlh3bE1kd0lnL0FGSU0yTTJUVlVBWmx4Z0FHcVlMYU9tT0xLWWJWRUJxRzJHVndMeEp3RENINERaekpCZDBRVmdoZ1VFZ0d2U015eTJBS1F2SEFCOEpqbkxJZ3RBOG9JQndDTlNNeTJ1QUtRdUZBQWNsWmh0VVFVZ2NZRUFvSVcwaklzcEFHa0xBd0N0SldWZFJBRklXaEFBT0ZOSzVnMHZBQ2tMQVFDOUpHVGYwQUtRc0FBQU1NTG9EQnhXQUViZk9BQ01OaklMaHhRQTRROEFyMFpsWXZjQ0lQd0I0S01SMmRpMUFBaC9BTGl1ZDBaMkt3RENId0R1NjVtVlhRcUE4QWVBZlhwbDV2Qy9Bd0FBOUhkNkFmRFRQd0E4cGtkMm5sb0FoRDhBSEhOMmhwNVdBSVEvQUR6bnpDejFIUUFBS09pVUF1Q25md0JvNDZ4TWJWNEFoRDhBdEhWR3RqWXRBTUlmQU03Uk9tTjlCd0FBQ21wV0FQejBEd0RuYXBtMVRRcUE4QWVBUGxwbHJsY0FBRkRRMHdYQVQvOEEwRmVMN0hVQ0FBQUZ2VHp6RC92cGZ3MHYzNzZNdmdTZ3N4OWZ2NCsrQkJyNDk1Ky9EK2Y0NFg5UStNOUZ5QU43S1Fkek9Wb0NGSUJGQ1h5Z0ZZVWdXOWNDSVB6ekNIeWdGNFVnejVFU29BQk1UT2dEb3lrREdib1VBT0UvbHRBSFVpa0RZejFhQWhTQVNRaCtZQmFLd0JpbkZnRGgzNWZRQjJhbkRQVDFTQWxRQUFJSmZtQTFpa0FmcHhRQTRYOCt3UStzVGhFNDM5NFM0RThCaHhEK1FBVm1YWTVkTGNGUC8rZnhZUUNxY2hwd25qMm5BQXJBSUlJZjRKVWkwTjZlQXVBVndBRENIK0NkbVRqR3B3M0JULy90Mk9RQTl6a05hT2V6VXdBbkFKMElmNERQbVpYOTNDMEFmdnB2dzRZRzJNL01iT096REw5N1BLQUFQTWNtQm5pT1Z3TFB1ZmNhd0N1QWt3aC9nT2VacGVlNVdRRDg5SCtjRFF2UWpwbDYzTDBzZHdMUW1JMEswSjdaMnA0QzBKQU5DbkFlTTdhdHExOE9jUHovR0pzU29DOWZEbnpNdFM4RE9nRjRrdkFINk0vc2ZaNEM4QVFiRUdBY00vZzV2eFFBeC8vNzJIZ0E0NW5GKzF6TGRpY0FBRkNRQW5DQXhnbVF3MHcrUmdGNGtJMEdrTWRzZnR5SEF1RDkvMzAyR0VBdU0vcStuelBlQ2NCT05oWkFQck42UHdWZ0J4c0tZQjVtOWo0S0FBQVU5UDhDNFAzL2Rab2t3SHpNN3VzdXM5NEp3QjAyRU1DOHpQRDdGSUFiYkJ5QStabmx0eWtBQUZDUUFuQ0Z4Z2l3RGpQOXV0KzJ6UmNBTDlrb0FPc3gyOSs5WmI0VEFBQW9TQUc0b0NFQ3JNdU0vMGdCQUlDQ0ZJRC9hSVlBNnpQcjN5a0FtdzBCVUltWi8wb0JBSUNDeWhjQVRSQ2dIck4vMjM3ek53QUFvSlkvL3Z6clIra1RBQTBRb0s3cUdWQzZBQUJBVlFvQUFCUlV0Z0JVUC9vQm9IWVdsQzBBQUZCWnlRSlF1ZkVCOEZIVlRDaFpBQUNnT2dVQUFBb3FWd0NxSHZVQWNGdkZiQ2hYQUFBQUJRQUFTaXBWQUNvZThRQ3dUN1dNS0ZVQUFJQlhDZ0FBRktRQUFFQkJaUXBBdFhjN0FEeXVVbGFVS1FBQXdEc0ZBQUFLVWdBQW9LQVNCYURTT3gwQW5sTWxNMG9VQUFEZ0l3VUFBQXBTQUFDZ29OOUhYd0RRMTQrdjM2Lys5MVhlZXdLdkZBQW80RmJvMy9yZktBT3dQcThBWUhGN3dyL0ZQd1BNWmZrQzRDY1pLbnNteUpVQUtxdVFIY3NYQUtpcVJZQXJBYkF1QlFBVzFESzRsUUJZa3dJQWl6a2pzSDk4L2E0SXdHSVVBRmpJMlNHdEJNQTZGQUJZUks5d1ZnSmdEUW9BVEc3RThid1NBUE5UQUdCaUk0UFk5d0pnYmdvQVRDb2xmRk91QTNpTUFnQVRTZ3ZkdE9zQlBxY0F3RVNTajkxVHJ3dTRUZ0dBU2N3UXNNa0ZCZmhJQVlBSnpCYXFzMTB2VktRQVFMaFp3M1RXNjRZcUZBQUl0Y0p4K3V6WER5dFRBQ0RRU3NHNVFwR0JGU2tBRUdiVnNGejF2bUJXQ2dBRVdUMGtWNzgvbUlrQ0FBRXFIWk5YdVU5SXB3REFZQlVEc1ZMaGdWUUtBQXhVUFFTcjN6K01wQURBSU1MdmxYV0FNUlFBNk16eDk2K3NCL1NuQUVCSGd1NDJ4UWo2VWdDZ0UrRzJqM1dDUGhRQTZFQ29QY1o2d2ZrVUFEaVJZKzNqckJ1Y1N3R0Frd2l3NXlsUWNCNEZBRTRndE5xeW50Q2VBZ0NOQ2F0eldGZG9Td0dBUmh4WG44LzZRanNLQURRZ21QcFJ0S0FOQlFDZUpJekdzTzd3SEFVQW5pQ0V4ckwrY0p3Q0FBZWtIa08vZlBzeTlmLy9FWW5QQVdhZ0FNQ0RVZ09uVnppbmxvRFU1d0twRkFCNFFHTEl2SHo3MGoyVUUwdkF0bVUrSDBpbEFNQk9pZUV5TW9oSEZJODlFcDhUSkZJQTRCT3B4OHNwNFp0eUhaY1NueGVrVVFEZ2p0UWdTUXZkdE92WnR0emlCaWtVQUxnaE1UeFNqOTIzTGJNRWJGdm1jNFFFQ2dCY2tSZ2FxUUY3S2JXZ0pENVBHRTBCZ0F1cHg4YUpvWHBQNHZVbVBsY1lTUUdBLzZRR1JHS1k3cEY0M2FuUEdFWlFBR0RMREliVTQvUkhKRjUvNmlrUDlLWUFVRnBxR0NRRzUxR3BSU2J4dVVOUENnQmxwUVpBWWxpMmtIaGZxWHNBZWxBQUtDbDE4Q2VHWkV1Sjk1ZTZGK0JzQ2dEbEpBNzgxR1B5TXlUZVorcXJJRGlUQWtBWnFVTStNUkRQbGxwNEV2Y0huRVVCb0lUVXdaNFlnajBsM24vcVhvSFdGQUNXbHpyUUU4TnZoTVIxU04wejBKSUN3TklTQjNucThmZElpZXVSK3NvSVdsRUFXRkxxOEU0TXVoU3B4U2h4SDBFTENnRExTUjNZaWVHV0tIR2RVdmNVUEVNQllDbXBnem94MUpJbHJsZnEzb0tqRkFDV2tUaWdVNCsxWjVDNGJxbXZsdUFJQllEcHBRN2x4QUNiVFdxQlN0eHY4Q2dGZ0ttbER1TEUwSnBaNG5xbTdqM1lTd0ZnV29rRE9QVW4xaFVrcm12aUhvUzlGQUNtbERoNEV3TnFOWWxyblBvS0NqNmpBRENWMUdHYkdFeXJTbDNyeEgwSjl5Z0FUQ04xd0tZRzBzcFNYN1drN2xHNFJnRmdDb21ETlRXRUtrbGMvOFM5Q3Rjb0FNUkxIS2lKd1ZOVjRyTklmVlVGbHhRQVlxVU8wY1RBcVM3MW1TVHVYM2lqQUJBcGRYQ21CZzI1cjJSUzl6SW9BTVJKSEppcDRjS3ZFcDlUNHA0R0JZQW9pWU15TVZDNEwvR1pwYjdTb2k0RmdBaXB3ekV4U05nbjlka2w3bk5xVWdBWUxuVWdwZ1lJKzZXK3VrbmQ4OVNpQURCVTRpQk1EUTJPUzN5ZWlYdWZXaFFBaGtrY2dJbEJRUnVKenpiMTFSYzFLQUIwbHpyMEVnT0N0bEtmY2VMbmdmVXBBSFNWT3VoU2c0SDJVbC94cEg0MldKY0NRRGVKQXk0MUREaGY0bk5QL0l5d0xnV0FMaElIVzJJQTBGZmlIa2g5UmNaNkZBQk9sVHJNRWdjL1k2VHVoY1RQRFd0UkFEaE42Z0JMSGZpTWsvb3FLUFV6eEJvVUFFNlJPTGhTaHp3NUV2ZEg0bWVKTmJ6ODhlZGZQMFpmeEprU1A5QXJNNnpnUE9aWlg2dlBNeWNBTkxQNmh3Vkc4eG1qSlFXQUpnd202TU5ualZZVUFKNW1JRUZmUG5PMG9BRHdGSU1JeHZEWjQxa0tBSWNaUURDV3p5RFBVQUFBb0NBRkFBQUtVZ0E0eE5FalpQQlo1Q2dGQUFBS1VnQUFvQ0FGQUFBS1VnQUFvQ0FGQUFBS1VnQUFvQ0FGQUFBS1VnQUFvQ0FGQUFBS1VnQUFvQ0FGQUFBS1VnQUFvQ0FGQUFBS1VnQUFvS0RmUjE4QS9PemwyNWZSbHpDMU0vLzFzSjdOY2Y2MXZhUnhBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FBQlNrQUFGQ1FBZ0FMK2ZIMSs5VC8vMEEvQ2dBc29sYzRLd0d3QmdVQUp2Zmo2L2Z1b2F3RXdQd1VBSmpZeUNBZVVUeUFkaFFBbUZSSytLWmNCL0FZQlFBbWxCYTZhZGNEZkU0QmdJa2tIN3VuWGhkd25RSUFrNWdoWUpNTEN2Q1JBZ0FUbUMxVVo3dGVxRWdCZ0hDemh1bXMxdzFWS0FBUWFvWGo5Tm12SDFhbUFFQ2dsWUp6aFNJREsxSUFJTXlxWWJucWZjR3NGQUFJc25wSXJuNS9NQk1GQUFKVU9pYXZjcCtRVGdHQXdTb0dZcVhDQTZrVUFCaW9lZ2hXdjM4WVNRR0FRWVRmSytzQVl5Z0EwSm5qNzE5WkQraFBBWUNPQk4xdGloSDBwUUJBSjhKdEgrc0VmU2dBMEVGaXFMMTgrL0wvLzZSSlhDOVlqUUlBSjBvOTF2NDU5SlVBcUVjQmdKT2tCdGl0c0U4dEFhbnJDTE5UQU9BRWlhRzE1N2cvc1FSc1crWjZ3dXdVQUdnc01hd2VDWGJmQzRBYUZBQm9KUFc0K21pWUt3R3dOZ1VBR2tnTnBtZERQTFVFcEs0M3pFUUJnQ2NsaGxITFkvekVFckJ0bWVzT00xRUE0QW1KSVhSR1lQdGVBS3hIQVlBRFVvK2h6dzVwSlFEV29RREFnMUlEcDFjNHA1YUExT2NDcVJRQWVFQml5SXc0bms4c0FkdVcrWHdnbFFJQU95V0d5OGdnOXIwQW1Kc0NBSjlJUFY1T0NkK1U2N2lVK0x3Z2pRSUFkNlFHU1Zyb3BsM1B0dVVXTjBpaEFNQU5pZUdSZXV5K2Jaa2xZTnN5bnlNa1VBRGdpc1RRU0EzWVM2a0ZKZkY1d21nS0FGeElQVFpPRE5WN0VxODM4Ym5DU0FvQS9DYzFJQkxEZEkvRTYwNTl4akNDQWdCYlpqQ2tIcWMvSXZINlUwOTVvRGNGZ05KU3d5QXhPSTlLTFRLSnp4MTZVZ0FvS3pVQUVzT3loY1Q3U3QwRDBJTUNRRW1wZ3o4eEpGdEt2TC9VdlFCblV3QW9KM0hncHg2VG55SHhQbE5mQmNHWkZBREtTQjN5aVlGNHR0VENrN2cvNEN3S0FDV2tEdmJFRU93cDhmNVQ5d3EwcGdDd3ZOU0JuaGgrSXlTdVErcWVnWllVQUphV09NaFRqNzlIU2x5UDFGZEcwSW9Dd0pKU2gzZGkwS1ZJTFVhSit3aGFVQUJZVHVyQVRneTNSSW5ybExxbjRCa0tBRXRKSGRTSm9aWXNjYjFTOXhZY3BRQ3dqTVFCblhxc1BZUEVkVXQ5dFFSSEtBQk1MM1VvSndiWWJGSUxWT0orZzBjcEFFd3RkUkFuaHRiTUV0Y3pkZS9CWGdvQTAwb2N3S2svc2E0Z2NWMFQ5eURzcFFBd3BjVEJteGhRcTBsYzQ5UlhVUEFaQllDcHBBN2J4R0JhVmVwYUorNUx1RWNCWUJxcEF6WTFrRmFXK3FvbGRZL0NOUW9BVTBnY3JLa2hWRW5pK2lmdVZiaEdBU0JlNGtCTkRKNnFFcDlGNnFzcXVLUUFFQ3QxaUNZR1RuV3B6eVJ4LzhJYkJZQklxWU16TldqSWZTV1R1cGRCQVNCTzRzQk1EUmQrbGZpY0V2YzBLQUR3aWNSQTRUN1BERDZuQU1BZGdtUmVuaDNjcHdEQURRSmtmbDdkd0cwS0FQeEVhS3pIODRSZktRQndRVkNzeTdPRmp4UUErSStBV0o5bkRPOFVBTmdFUXlWZThjQXJCWURTaEVGZG5qdlZLUUNVSlFDd0I2aE1BYUFrZzU4MzlnSlZLUUNVWStEek02K0NxRWdCb0F4RG5zL1lIMVNpQUZDQ3djNWU5Z3BWS0FBc3owRG5VZllNRlNnQUxNMGc1eWl2akZpZEFzQ1NERzlhc1k5WWxRTEFjZ3hzV3JPbldKRUN3RklNYXM1aWI3RWFCWUJsR05DY3phc2xWcUlBTUQxRG1kN3NOMWFnQURBMWc1aFI3RDFtcHdBd0xRT1kwZXhCWnJaOEFmang5ZnZvUytBRUJpOHB2SUphVTRYc1dMNEFzQmJEbGxUMkpiTlJBSmlHQVVzNmU1U1pLQUJNd1dCbEZ2WXFzMUFBT0tUbmtETlFtVTNQVjFVK0h4eWxBQkRMKzM1bVovK1NUQUVna3NISkt1eGxVcFVvQUJWK25XT0Vzd2FiZ2NscWZGYm1VaVV6U2hRQXp0TjZBQmxvcktyMUt5MmZGWjZsQVBDMEZvUEkrMzZxYVBWNWdXY3BBRFR4ekVBeXpLakc1NFVFWlFwQWxYYzZJeDBaVElZWlZmbThaS3FVRmIrUHZnRFdjam1nYm4yUURERjQ1ZlBDU0FvQXB6RzRZRCtmRjNvcjh3b0FBSGhYcWdCVWVyY0R3R09xWlVTcEFnQUF2RklBQUtDZ2NnV2cyaEVQQUorcm1BM2xDZ0FBb0FBQVFFa2xDMERGb3g0QXJxdWFDU1VMQUFCVVY3WUFWRzE4QUx5cm5BVmxDd0FBVktZQUFFQkJwUXRBNWFNZmdPcXFaOEJ2Ly83ejk4dm9pd0FBK3ZuM243OWZTcDhBYkpzR0NGQ1IyVi84RlFBQVZLVUFiSm9nUUNWbS9pc0Y0RDgyQk1ENnpQcDNDZ0FBRktRQVhOQU1BZFpseG4ra0FBQkFRYjl0Mit2dkE0NitrQlFhSXNCNnpQWjNiNW52Qk9BS0d3VmdIV2I2ZFFvQUFCU2tBTnlnTVFMTXp5eS9UUUc0dzhZQm1KY1pmdC8vQzRBdkFsNW5Bd0hNeCt5KzdqTHJuUUFBUUVFS3dBNmFKTUE4ek94OUZJQ2RiQ2lBZkdiMWZoOEtnTzhCM0dkakFlUXlvKy83T2VPZEFEeklCZ1BJWXpZL1RnRTR3RVlEeUdFbUg2TUFBRUJCdnhRQTN3UFlSK01FR004czN1ZGF0anNCZUlLTkJ6Q09HZndjQmVCSk5pQkFmMmJ2ODI0ZTkvL3g1MTgvZWw3SUNsNitmUmw5Q1FCTEUveVB1L1ZxM3dsQVF6WW13SG5NMkxZVWdNWnNVSUQyek5iMmJoWUF2dzF3bkkwSzBJNlpldHk5TEhjQ2NCSWJGdUI1WnVsNTd2NlU3NHVBYmZoeUlNQmpCSDhiaDA4QXZBWm93MFlHMk0vTWJPT3pEUGNLb0JNYkd1QnpabVUvdTM3Qzl5cWdMYThFQUQ0Uy9HM3RPY0YzQWpDQWpRN3d6a3djd3duQVlFNERnS29FLzNuMm5BRHMvcEtmRW5BdVJRQ29RdkNmYSs4WCtMMENDT0VEQVZSZzF1VjQ2TmY4bkFMMDRUUUFXSTNnNytPUlg5OVhBSUlwQXNEc0JIOWZweFdBYlZNQ1JsRUdnRmtJL1RFZS9lTjlDc0JrRkFFZ2xlQWY2L1FDc0cxS1FBcGxBQmhONkdjNDhxZjdGWUJGS0FOQUwwSS9UN2NDc0cxS1FEcUZBR2hGNEdjNytpL3VVd0NLVUFpQXZRVCtYTG9YZ0cxVEFsYWhIRUE5UW40TlI4Ti8yNTRzQU51bUJBREFDTStFLzdiNVU4QUFVTkxUQmVEWkJnSUFQS1pGOWpvQkFJQ0NtaFFBcHdBQTBFZXJ6RzEyQXFBRUFNQzVXbWF0VndBQVVGRFRBdUFVQUFETzBUcGptNThBS0FFQTBOWVoyWHJLS3dBbEFBRGFPQ3RUZlFjQUFBbzZyUUE0QlFDQTU1eVpwYWVlQUNnQkFIRE0yUmw2K2lzQUpRQUFIdE1qTzMwSEFBQUs2bElBbkFJQXdENjlNclBiQ1lBU0FBRDM5Y3pLcnE4QWxBQUF1SzUzUm5iL0RvQVNBQUFmamNqR0lWOENWQUlBNE5Xb1RCejJXd0JLQUFEVmpjekNvYjhHcUFRQVVOWG9EQnorZHdCR0x3QUE5SmFRZmNNTHdMWmxMQVFBOUpDU2VSRUZZTnR5RmdRQXpwS1VkVEVGWU51eUZnWUFXa3JMdUtnQ3NHMTVDd1FBejByTXRyZ0NzRzJaQ3dVQVI2Um1XbVFCMkxiY0JRT0F2Wkt6TExZQWJGdjJ3Z0hBUGVrWkZsMEF0aTEvQVFIZ1p6TmtWL3dGWHZyano3OStqTDRHQUxobGh1Qi9FMzhDY0dtbWhRV2dsdGt5YXFvQ3NHM3pMVEFBNjVzeG02YTc0RXRlQ1FBdzBvekIvMmE2RTRCTE15ODhBSE9iUFlPbUxnRGJOdjhEQUdBK0syVFA5RGR3eVNzQkFNNjBRdkMvbWY0RTROSktEd2FBTEt0bHpGSTNjOGxwQUFBdHJCYjhiNWE4cVV1S0FBQkhyQnI4YjVaNkJYRE42ZzhRZ1BZcVpNZnlOM2pKYVFBQTkxUUkvamRsYnZTU0lnREFwVXJCLzZiY0RWOVNCQUJxcXhqOGI4cmUrQ1ZGQUtDV3lzSC9wdndDWEZJRUFOWW0rTjlaaUJ1VUFZQTFDUDNyTE1vbkZBR0FPUW4rK3l6T0E1UUJnR3hDZno4TGRaQXlBSkJCNkI5ajBScFFCZ0Q2RXZyUHM0QW5VQWdBMmhMNDdWblFEaFFDZ01jSS9QTlo0RUdVQW9CWHduNE1peDVLUVFCV0llQXovUStuVmFxajhoRnh0QUFBQUFCSlJVNUVya0pnZ2c9PSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
+
+    <!-- PWA: icons for Android / desktop -->
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGpklEQVR4nO3dOXbbMBSFYconvUvvwRtyl8W5y4a8B5degVLEzGEUDhjeBLz/K3NskSLvBUCKkW9LMM8vr3fvfYCer8+Pm/c+bLnuDGHHsviWwnzDhB5nrMtgtjGCjxpWRVDfCMFHD+0iqL04wYckrSKIvyjBhybpIjxJvhjhhzbpjIm0ieDDg8Rs0D0DEH54kcheVwEIP7z1ZrC5AIQfUfRksakAhB/RtGayugCEH1G1ZLOqAIQf0dVmtLgAhB+jqMlqUQEIP0ZTmtnLAhB+jKoku6KPQgCjOS0Aoz9Gd5XhwwIQfsziLMs/LHdE0u39zXsXsHH/+ct7F5rsPk0XcfQn8GOJWIi9p0fDF4Dgjy1SEYoKECH8hH5OEcrwWIJwt0EJ/7wintt/2uA5+kc8ONDjORtsZ4EQMwDhzyfKOf9bAK/RP8qBgD2vc7/NuusMQPjhnQG3Ani/ccThmYWnZbFf/hB+PLLOxJp58xmA8OOIRzZMC0D4ccU6I2YFIPwoZZmVEJ8DAF5uFhfAjP5oYfFpsfoMQPjRyiI7LIGQGgVAaqoFYPmDXtoZYgZAamoFYPSHFM0sMQMgNQqA1CgAUlMpAOt/SNPK1LDfDDeD7Uf9DBo+KICDvWdc1n+jCLa4BkBqFMDY1ROOEb49LRMKYKg03JTADgUwUhvq+89fFMEABTDQE2RKoIsCKJMIMCXQQwGUSC9hKIEOCqBAK6xcF8ijAMIsAkoJ5FAAQZbBpAQyKIAAr6UJJehHATrVhPD2/ib+rA8l6EMBOtSGv+Zna36ei+N2FKCRVvh7fo8S1KMAlWpH294lDyXQRQEqeK33KYEeClDIctSXeE2uC8pQgALe4d++NrOBLApwwnq9r7UdSnCMAhzwvr9fss0alGAfBdgRcdSX2DbXBf+jAA9GCf92H5gN2lGAb1HX+6UoQRsKsMRf75eiBPXSF2DkUX8PJaiTugCzhX/Fw3TlUhZg9PV+KWaDa+kKMMt6vxQlOJeqABlG/T2U4Nj03w7dcjJnCv/q9v5WdSyyfFv17fnl9S7+ogEOWqZRzMKs5zTVEgh4NGUBGP3lzXpMpywAUIoCIDUKgNQoAFKjAEht+g/C9njf0766o+K1f7Pe6TnDDIDUKABSowBIjQIgNQqA1CgAUqMASI0CIDUKgNQoAFKjAEiNAiA1CoDUKABSowBIjQIgNQqA1CgAUqMASI0CIDUKgNQoAFKjAEiNAiC1lF+M5SXjF09FxwxgpPbPE1EWGxTAQGuYKYE+CqCsN8SUQBcFUCK5jKEEeiiAAo3Acl2ggwII0/5L9JRAFgUQ1PqX6CmBHwogoHZ5shd4SuCDAnSSXPJQAnsUoEPvqH/0czVF4OK4DwVopBH+nt+hBG0oQCWJ9b7W71KCehSggvYtzqPXqUEJ6lCAQlajvsTrcV1QjgIU8Az/9nWZDeRRgBOW632tbVCCcxTggMd6v2Z7NSjBMQqwI9qoL7Fdrgv2UYAHI4R/u31mgz4U4FvE9X4pStCOAiyx1/ulKEGb9AUYddTfQwnqpS7ATOFf8TBdnZQFGHm9X4rZoEzKApSKut4vNfK+W6EAB2YJzyzvQwsF2DFbaGZ7P5IowINZwzL6ck4LBfiWJSAZ3mMNCrDkC0W293smfQGyhiHr+36UugDZQ5Bl2XcmbQGyn/itzMdCpQDenypendDMJ/xI9GOmlam0MwCwLBP/jbB1xNqOHN6jWHQZj9m0BVjNfgI1ZDpmaksg7+sAzEMzS1wDIDXVAjALoJd2hpgBkBoFQGrqBWAZhFYW2Xn6+vy4aW+EEqCWRWa+Pj9uLIGQmlkBmAVQyjIrpjMAJcAV64yYL4EoAY54ZONpWf5cDFhulBLgkXUm1sy7XQRTAqw8s+B6F4gSwDsDfwtgvQxaeR8A+PE699ush/gcgBLkE+Wc/zfqP7+83j12ZJXpP2Nk5B38x5VOiBlgy/sAQU/Ec7u77veeBbaYEcYWKfR717nhC7CiCGOJFPxVcQGWJWYJtihELBEDv3V0l3PYAgA1jgpweBHs9bkAIO0sy6d3gSgBRneV4XC3QQFLlwVgFsCoSrJbNANQAoymNLPFSyBKgFHUZLXqGoASILrajFZfBFMCRNWSzaa7QJQA0bRmsvk2KCVAFD1Z7PocgBLAW28Guz8IowTwIpE90fDyAB0sSA66oo9CMBtAm3TG1ALLbABJWoOr+ohNEdBDe1VhtmShCKhhtZw2X7NTBJyxvo50vWilDFgW35sn4e7aUIq5RbtT+Bv8Zurpus64MAAAAABJRU5ErkJggg==">
+    <link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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">
+
+    <!-- PWA: iOS "Add to Home Screen" support -->
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Склад">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for clean aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Compact nav active states */
+        .nav-desktop.is-active {
+            background-color: #1e293b;
+            color: #fff;
+        }
+        .nav-mobile { color: #94a3b8; }
+        .nav-mobile.is-active { color: #10b981; }
+        .nav-mobile.is-active .nav-mobile-dot { opacity: 1; }
+        /* Safe-area padding for notched phones when installed standalone */
+        @supports (padding: max(0px)) {
+            #mobile-tabbar { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+            header.app-header { padding-top: env(safe-area-inset-top); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col md:flex-row">
+
+    <!-- SIDEBAR (desktop only) -->
+    <aside class="hidden md:flex md:w-56 bg-slate-900 text-slate-100 flex-col shrink-0 border-r border-slate-800">
+        <!-- Logo Header -->
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="bg-emerald-500 text-slate-900 p-1.5 rounded-lg flex items-center justify-center">
+                    <i data-lucide="package" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm leading-tight">Умный Склад</h1>
+                    <span class="text-[10px] text-slate-400">Система учёта v1.2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto" id="nav-menu">
+            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn nav-desktop w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl transition duration-150 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                <span class="font-medium text-sm">Склад (Сводная)</span>
+            </button>
+            <button onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn nav-desktop w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl transition duration-150 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="arrow-left-right" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span class="font-medium text-sm">Ввод остатков / Приход</span>
+            </button>
+            <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn nav-desktop w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl transition duration-150 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="settings-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span class="font-medium text-sm">Настройка порогов</span>
+            </button>
+            <button onclick="switchTab('history')" data-tab="history" class="nav-btn nav-desktop w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl transition duration-150 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="history" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span class="font-medium text-sm">История операций</span>
+            </button>
+            <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn nav-desktop w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl transition duration-150 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span class="font-medium text-sm">Аналитика недели</span>
+            </button>
+            <button onclick="switchTab('backup')" data-tab="backup" class="nav-btn nav-desktop w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl transition duration-150 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="database" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span class="font-medium text-sm">Бэкап и Импорт</span>
+            </button>
+
+            <!-- PWA Install Button -->
+            <div class="pt-3 border-t border-slate-800 mt-3 px-1 space-y-2">
+                <button onclick="triggerPWAInstall()" id="btn-install-pwa" class="install-pwa-btn w-full bg-emerald-500 hover:bg-emerald-600 text-slate-900 px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 shadow transition">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Установить на экран</span>
+                </button>
+                <button onclick="shareReport()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-100 px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 shadow transition">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>Поделиться отчётом</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-t border-slate-800 text-[10px] text-slate-500 text-center">
+            Разработано по вашему шаблону Excel
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 flex flex-col min-w-0 bg-slate-50 overflow-y-auto pb-24 md:pb-12">
+
+        <!-- TOP APP BAR -->
+        <header class="app-header bg-white border-b border-slate-200 h-14 flex items-center justify-between px-3 sm:px-6 shrink-0 sticky top-0 z-30">
+            <div class="flex items-center space-x-2 min-w-0">
+                <div class="md:hidden bg-slate-900 text-emerald-400 p-1.5 rounded-lg shrink-0">
+                    <i data-lucide="package" class="w-4 h-4"></i>
+                </div>
+                <h2 id="current-title" class="text-base sm:text-xl font-bold text-slate-800 truncate">Сводная таблица склада</h2>
+            </div>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
+                <span id="datetime" class="text-xs text-slate-500 hidden lg:inline"></span>
+                <!-- Share button -->
+                <button onclick="shareReport()" title="Поделиться отчётом" class="border border-slate-200 hover:bg-slate-50 text-slate-600 p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 transition">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Поделиться</span>
+                </button>
+                <!-- Quick add buttons -->
+                <button onclick="openQuickTransaction('остаток')" title="Вписать остаток" class="bg-indigo-600 hover:bg-indigo-700 text-white p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-sm transition">
+                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Остаток</span>
+                </button>
+                <button onclick="openQuickTransaction('приход')" title="Добавить приход" class="bg-emerald-500 hover:bg-emerald-600 text-white p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-sm transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Приход</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- NOTIFICATION TOAST -->
+        <div id="toast" class="fixed bottom-20 sm:bottom-5 right-3 sm:right-5 left-3 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-xl flex items-center space-x-3">
+            <div id="toast-icon" class="text-emerald-400">
+                <i data-lucide="check-circle" class="w-5 h-5"></i>
+            </div>
+            <span id="toast-text" class="text-sm font-medium">Операция успешно выполнена!</span>
+        </div>
+
+        <!-- CONTENT TABS -->
+        <div class="p-3 sm:p-6 max-w-7xl w-full mx-auto flex-1">
+            
+            <!-- 1. DASHBOARD TAB -->
+            <section id="tab-dashboard" class="tab-content space-y-4">
+                <!-- Summary Metrics Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-3">
+                        <div class="p-2 sm:p-2.5 rounded-xl bg-slate-100 text-slate-600 shrink-0">
+                            <i data-lucide="boxes" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">Товаров</p>
+                            <h3 id="stat-total-products" class="text-lg sm:text-2xl font-bold text-slate-800">0</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-3">
+                        <div class="p-2 sm:p-2.5 rounded-xl bg-emerald-50 text-emerald-600 shrink-0">
+                            <i data-lucide="package-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">Остаток</p>
+                            <h3 id="stat-total-stock" class="text-lg sm:text-2xl font-bold text-emerald-600">0 шт</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-3">
+                        <div class="p-2 sm:p-2.5 rounded-xl bg-amber-50 text-amber-600 shrink-0">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">Заказать</p>
+                            <h3 id="stat-need-reorder" class="text-lg sm:text-2xl font-bold text-amber-600">0</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-3">
+                        <div class="p-2 sm:p-2.5 rounded-xl bg-rose-50 text-rose-600 shrink-0">
+                            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">Критично</p>
+                            <h3 id="stat-critical-stock" class="text-lg sm:text-2xl font-bold text-rose-600">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Inventory Sheet -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <!-- Controls Bar -->
+                    <div class="p-3 sm:p-4 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <!-- Search & Filter -->
+                        <div class="flex flex-1 max-w-lg items-center space-x-2">
+                            <div class="relative flex-1">
+                                <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="dashboard-search" oninput="renderDashboardTable()" placeholder="Поиск по товару..." class="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent">
+                            </div>
+                            <select id="dashboard-filter" onchange="renderDashboardTable()" class="border border-slate-200 rounded-xl px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0">
+                                <option value="all">Все</option>
+                                <option value="norm">В норме</option>
+                                <option value="reorder">Заказать</option>
+                                <option value="critical">Критично</option>
+                            </select>
+                        </div>
+                        <!-- Download buttons -->
+                        <div class="flex items-center space-x-2">
+                            <button onclick="exportInventoryToCSV()" class="border border-slate-200 hover:bg-slate-50 text-slate-600 px-3 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition shrink-0">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Экспорт CSV</span>
+                            </button>
+                            <button onclick="shareReport()" class="border border-slate-200 hover:bg-slate-50 text-slate-600 px-3 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition shrink-0">
+                                <i data-lucide="share-2" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Поделиться</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table Container -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100/75 border-b border-slate-200 text-slate-600 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                                    <th class="py-3 px-3 sm:px-4">Артикул</th>
+                                    <th class="py-3 px-3 sm:px-4">Товар</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center hidden sm:table-cell">Мин.</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center bg-emerald-50/50 text-emerald-800 hidden md:table-cell">Приход</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center bg-rose-50/30 text-rose-800 hidden md:table-cell">Расход</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center bg-slate-100/50 font-bold">Остаток</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center">Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dynamic rows go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ADD TRANSACTION TAB -->
+            <section id="tab-transactions" class="tab-content hidden max-w-2xl mx-auto space-y-6">
+                
+                <!-- Toggle Form Sub-Tabs -->
+                <div class="flex bg-slate-200 p-1.5 rounded-xl">
+                    <button onclick="switchFormSubTab('recount')" id="btn-sub-recount" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center space-x-1.5 sm:space-x-2 bg-white text-slate-900 shadow-sm">
+                        <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+                        <span>Фактический остаток</span>
+                    </button>
+                    <button onclick="switchFormSubTab('manual')" id="btn-sub-manual" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center space-x-1.5 sm:space-x-2 text-slate-600 hover:text-slate-900">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
+                        <span>Приход / Расход</span>
+                    </button>
+                </div>
+
+                <!-- SUB TAB 1: RECOUNT FORM (Ввод фактического остатка) -->
+                <div id="form-sub-recount" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50/50 border-l-4 border-indigo-600">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center space-x-2">
+                            <i data-lucide="clipboard-check" class="w-5 h-5 text-indigo-600"></i>
+                            <span>Фиксация остатка на складе</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">Просто введите сколько штук товара сейчас лежит на складе. Программа сама сравнит с прошлым значением и автоматически запишет разницу как <b>Расход (уход)</b> или <b>Приход (излишки)</b>!</p>
+                    </div>
+
+                    <form id="recount-form" onsubmit="handleRecountSubmit(event)" class="p-4 sm:p-6 space-y-4">
+                        <div>
+                            <label for="recount_product" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Выберите товар</label>
+                            <select id="recount_product" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="recount_qty" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Фактический остаток на полке (шт)</label>
+                                <input type="number" id="recount_qty" min="0" required placeholder="Например: 120" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label for="recount_date" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Дата пересчета</label>
+                                <input type="date" id="recount_date" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="recount_comment" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Примечание (необязательно)</label>
+                            <input type="text" id="recount_comment" placeholder="Например: Еженедельная инвентаризация" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-bold shadow-md transition flex items-center justify-center space-x-2">
+                                <i data-lucide="check-square" class="w-5 h-5"></i>
+                                <span>Зафиксировать остаток и рассчитать уход</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- SUB TAB 2: MANUAL TRANSACTION FORM (Приход / Расход) -->
+                <div id="form-sub-manual" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hidden">
+                    <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50/50 border-l-4 border-emerald-500">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center space-x-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-500"></i>
+                            <span>Записать одиночную операцию (Поставка / Списание)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">Используйте эту форму, если вы хотите вручную зафиксировать конкретную партию поставки (+) или списание брака (-).</p>
+                    </div>
+
+                    <form id="transaction-form" onsubmit="handleTransactionSubmit(event)" class="p-4 sm:p-6 space-y-4">
+                        <!-- Type selector -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Тип операции</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <label class="border-2 border-emerald-500 bg-emerald-50/20 rounded-xl p-4 flex items-center justify-center cursor-pointer transition select-none hover:bg-emerald-50/40" id="label-type-inbound">
+                                    <input type="radio" name="tr_type" value="приход" checked onchange="toggleFormStyles()" class="sr-only">
+                                    <div class="text-center">
+                                        <i data-lucide="arrow-down-left" class="w-6 h-6 text-emerald-600 mx-auto mb-1"></i>
+                                        <span class="block font-bold text-sm text-emerald-800">Приход (Поступление)</span>
+                                    </div>
+                                </label>
+                                <label class="border-2 border-slate-200 bg-white rounded-xl p-4 flex items-center justify-center cursor-pointer transition select-none hover:bg-slate-50" id="label-type-outbound">
+                                    <input type="radio" name="tr_type" value="расход" onchange="toggleFormStyles()" class="sr-only">
+                                    <div class="text-center">
+                                        <i data-lucide="arrow-up-right" class="w-6 h-6 text-slate-400 mx-auto mb-1" id="outbound-icon"></i>
+                                        <span class="block font-bold text-sm text-slate-600" id="outbound-text">Расход (Списание)</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Product Selector -->
+                        <div>
+                            <label for="tr_product" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Выберите товар</label>
+                            <select id="tr_product" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <!-- Options will be dynamic -->
+                            </select>
+                        </div>
+
+                        <!-- Quantity and Date Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="tr_quantity" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Количество (шт)</label>
+                                <input type="number" id="tr_quantity" min="1" placeholder="Например: 50" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label for="tr_date" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Дата операции</label>
+                                <input type="date" id="tr_date" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+
+                        <!-- Comment / Note -->
+                        <div>
+                            <label for="tr_comment" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Комментарий / Примечание</label>
+                            <input type="text" id="tr_comment" placeholder="Например: Поставка от поставщика" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl font-bold shadow-md transition flex items-center justify-center space-x-2">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                                <span>Сохранить операцию</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 3. CATALOG & SETTINGS TAB -->
+            <section id="tab-catalog" class="tab-content hidden space-y-6">
+                <!-- Top card: Add new product -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                        <i data-lucide="plus" class="w-5 h-5 text-emerald-500"></i>
+                        <span>Добавить новую позицию в каталог</span>
+                    </h3>
+                    <form id="product-form" onsubmit="handleProductSubmit(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                        <div>
+                            <label for="p_sku" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Артикул / SKU</label>
+                            <input type="text" id="p_sku" required placeholder="A-08" class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="p_name" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Наименование товара</label>
+                            <input type="text" id="p_name" required placeholder="Коробка картонная" class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="p_min_stock" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Мин. запас (Порог заказа)</label>
+                            <input type="number" id="p_min_stock" min="0" required placeholder="10" class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="md:col-span-4 flex justify-end mt-2">
+                            <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition">
+                                Добавить товар
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Table: Edit thresholds and info -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 bg-slate-50/50">
+                        <h3 class="text-base font-bold text-slate-800">Управление товарами и порогами «Мин. запаса»</h3>
+                        <p class="text-xs text-slate-500 mt-1">Здесь вы можете вручную настроить минимальный лимит для каждого товара. Если остаток упадет ниже этого лимита, система покажет статус «Пора заказать».</p>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+                                    <th class="py-4 px-6 w-32">Артикул</th>
+                                    <th class="py-4 px-6">Наименование товара</th>
+                                    <th class="py-4 px-6 text-center w-48">Минимальный запас</th>
+                                    <th class="py-4 px-6 text-center w-36">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="catalog-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TRANSACTION HISTORY TAB -->
+            <section id="tab-history" class="tab-content hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800">Архив операций</h3>
+                            <p class="text-xs text-slate-500">Список всех зарегистрированных поступлений, списаний и инвентаризаций.</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <select id="history-filter-type" onchange="renderHistoryTable()" class="border border-slate-200 rounded-xl px-3 py-2 text-xs bg-white">
+                                <option value="all">Все операции</option>
+                                <option value="приход">Только Приход</option>
+                                <option value="расход">Только Расход</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-600 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                                    <th class="py-3 px-3 sm:px-4 w-28 sm:w-36">Дата</th>
+                                    <th class="py-3 px-3 sm:px-4 w-20 sm:w-28 hidden sm:table-cell">Артикул</th>
+                                    <th class="py-3 px-3 sm:px-4">Товар</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center w-24 sm:w-28">Тип</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center w-20 sm:w-28">Кол-во</th>
+                                    <th class="py-3 px-3 sm:px-4 hidden md:table-cell">Примечание</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center w-16 sm:w-24">Удалить</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. ANALYTICS TAB (НЕДЕЛЬНАЯ АНАЛИТИКА УХОДА) -->
+            <section id="tab-analytics" class="tab-content hidden space-y-6">
+                <!-- Info Callout -->
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-xl flex items-start space-x-3">
+                    <i data-lucide="info" class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="text-sm font-bold text-indigo-950">Аналитика недельного расхода («Ухода»)</h4>
+                        <p class="text-xs text-indigo-900 mt-1">Программа автоматически группирует расходы по неделям, рассчитывает среднюю скорость ухода со склада и прогнозирует, на сколько недель работы вам хватит текущего остатка.</p>
+                    </div>
+                </div>
+
+                <!-- Table of Weekly Stats and Predictions -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 bg-slate-50/50">
+                        <h3 class="text-sm font-bold text-slate-800">Показатели ухода и прогноз запасов</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-600 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                                    <th class="py-3 px-3 sm:px-4 w-20 sm:w-28 hidden sm:table-cell">Артикул</th>
+                                    <th class="py-3 px-3 sm:px-4">Товар</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center bg-indigo-50/30 text-indigo-950">7 дней</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center text-slate-500 hidden md:table-cell">Прошлая нед.</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center font-bold text-emerald-800 bg-emerald-50/20 hidden sm:table-cell">Ср./нед.</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center">Остаток</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center">Прогноз</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Visual Chart Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-700 mb-4 flex items-center space-x-2">
+                            <i data-lucide="bar-chart-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span>Сравнение расхода за текущие 7 дней</span>
+                        </h3>
+                        <div id="analytics-progress-container" class="space-y-4">
+                            <!-- Custom dynamic bars -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-700 mb-4 flex items-center space-x-2">
+                            <i data-lucide="calendar" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Прогноз выживаемости остатков (в неделях)</span>
+                        </h3>
+                        <div id="analytics-forecast-container" class="space-y-4">
+                            <!-- Custom forecast indicators -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. BACKUP & EXPORT TAB -->
+            <section id="tab-backup" class="tab-content hidden max-w-2xl mx-auto space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center space-x-2">
+                        <i data-lucide="save" class="w-5 h-5 text-emerald-500"></i>
+                        <span>Резервное копирование</span>
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-5">
+                        Поскольку приложение сохраняет ваши данные локально на вашем компьютере (в памяти браузера), мы рекомендуем периодически скачивать бэкап, чтобы не потерять данные при чистке браузера.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button onclick="downloadBackupJSON()" class="bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-xl font-bold flex flex-col items-center justify-center space-y-2 transition shadow-sm">
+                            <i data-lucide="file-json" class="w-8 h-8 text-emerald-400"></i>
+                            <span class="text-sm">Скачать бэкап (.JSON)</span>
+                            <span class="text-xs text-slate-400 font-normal">Полная копия базы с историей</span>
+                        </button>
+
+                        <button onclick="document.getElementById('import-file-input').click()" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-white hover:bg-slate-50 text-slate-700 p-4 rounded-xl font-bold flex flex-col items-center justify-center space-y-2 transition">
+                            <i data-lucide="upload-cloud" class="w-8 h-8 text-slate-400" id="import-icon"></i>
+                            <span class="text-sm">Загрузить бэкап (.JSON)</span>
+                            <span class="text-xs text-slate-400 font-normal">Восстановить данные из файла</span>
+                            <input type="file" id="import-file-input" class="hidden" accept=".json" onchange="handleImportJSON(event)">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center space-x-2">
+                        <i data-lucide="share-2" class="w-5 h-5 text-emerald-500"></i>
+                        <span>Поделиться отчётом</span>
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-5">
+                        Отправьте текущую сводку по складу коллеге в мессенджер одной кнопкой — со статусами по каждому товару и общими цифрами.
+                    </p>
+                    <button onclick="shareReport()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl font-bold shadow-sm transition flex items-center justify-center space-x-2">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span>Отправить отчёт в мессенджер</span>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center space-x-2">
+                        <i data-lucide="smartphone" class="w-5 h-5 text-emerald-500"></i>
+                        <span>Установка на главный экран</span>
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-5">
+                        Установите «Умный Склад» как отдельное приложение — со своей иконкой и без адресной строки браузера.
+                    </p>
+                    <button onclick="triggerPWAInstall()" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-bold shadow-sm transition flex items-center justify-center space-x-2">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span>Установить приложение</span>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 border-l-4 border-rose-500">
+                    <h3 class="text-base font-bold text-rose-800 mb-2 flex items-center space-x-2">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        <span>Сброс базы данных</span>
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Это действие навсегда удалит все товары, транзакции и настройки и вернёт демо-данные из вашей таблицы Excel. Перед сбросом рекомендуется скачать резервную копию.
+                    </p>
+                    <button onclick="resetDatabaseToDemo()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-5 py-2.5 rounded-xl font-bold text-sm transition">
+                        Сбросить базу на демо-данные
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- MOBILE BOTTOM TAB BAR -->
+    <nav id="mobile-tabbar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-800 flex items-stretch justify-between px-1 pt-1.5">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn nav-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-lg transition relative">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold mt-0.5">Склад</span>
+            <span class="nav-mobile-dot absolute top-0.5 w-1 h-1 rounded-full bg-emerald-400 opacity-0 transition"></span>
+        </button>
+        <button onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn nav-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-lg transition relative">
+            <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold mt-0.5">Приход</span>
+            <span class="nav-mobile-dot absolute top-0.5 w-1 h-1 rounded-full bg-emerald-400 opacity-0 transition"></span>
+        </button>
+        <button onclick="switchTab('history')" data-tab="history" class="nav-btn nav-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-lg transition relative">
+            <i data-lucide="history" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold mt-0.5">История</span>
+            <span class="nav-mobile-dot absolute top-0.5 w-1 h-1 rounded-full bg-emerald-400 opacity-0 transition"></span>
+        </button>
+        <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn nav-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-lg transition relative">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold mt-0.5">Анализ</span>
+            <span class="nav-mobile-dot absolute top-0.5 w-1 h-1 rounded-full bg-emerald-400 opacity-0 transition"></span>
+        </button>
+        <button onclick="openMoreSheet()" id="btn-more-mobile" class="nav-btn nav-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-lg transition relative">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold mt-0.5">Ещё</span>
+        </button>
+    </nav>
+
+    <!-- MOBILE "MORE" BOTTOM SHEET (Каталог / Бэкап / Поделиться / Установить) -->
+    <div id="more-sheet-backdrop" class="md:hidden fixed inset-0 z-50 bg-black/50 hidden" onclick="closeMoreSheet()"></div>
+    <div id="more-sheet" class="md:hidden fixed left-0 right-0 bottom-0 z-50 bg-white rounded-t-2xl shadow-2xl p-4 pb-6 translate-y-full transition-transform duration-200">
+        <div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto mb-4"></div>
+        <div class="grid grid-cols-4 gap-3 text-center">
+            <button onclick="switchTab('catalog'); closeMoreSheet();" class="flex flex-col items-center space-y-1.5 p-2 rounded-xl hover:bg-slate-50 transition">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="settings-2" class="w-5 h-5"></i></div>
+                <span class="text-[10px] font-semibold text-slate-600">Пороги</span>
+            </button>
+            <button onclick="switchTab('backup'); closeMoreSheet();" class="flex flex-col items-center space-y-1.5 p-2 rounded-xl hover:bg-slate-50 transition">
+                <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="database" class="w-5 h-5"></i></div>
+                <span class="text-[10px] font-semibold text-slate-600">Бэкап</span>
+            </button>
+            <button onclick="shareReport(); closeMoreSheet();" class="flex flex-col items-center space-y-1.5 p-2 rounded-xl hover:bg-slate-50 transition">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="share-2" class="w-5 h-5"></i></div>
+                <span class="text-[10px] font-semibold text-slate-600">Поделиться</span>
+            </button>
+            <button onclick="triggerPWAInstall(); closeMoreSheet();" class="flex flex-col items-center space-y-1.5 p-2 rounded-xl hover:bg-slate-50 transition">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="download" class="w-5 h-5"></i></div>
+                <span class="text-[10px] font-semibold text-slate-600">Установить</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- SHARE FALLBACK MODAL (when Web Share API unavailable) -->
+    <div id="share-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden px-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full shadow-2xl overflow-hidden transform scale-95 transition-all duration-200" id="share-modal-container">
+            <div class="p-5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                    <i data-lucide="share-2" class="w-5 h-5 text-emerald-500"></i>
+                    <span>Поделиться отчётом</span>
+                </h3>
+                <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-600 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <a id="share-whatsapp" href="#" target="_blank" rel="noopener" class="w-full bg-[#25D366] hover:opacity-90 text-white py-3 rounded-xl font-bold shadow-sm transition flex items-center justify-center space-x-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Отправить в WhatsApp</span>
+                </a>
+                <a id="share-telegram" href="#" target="_blank" rel="noopener" class="w-full bg-[#26A5E4] hover:opacity-90 text-white py-3 rounded-xl font-bold shadow-sm transition flex items-center justify-center space-x-2">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>Отправить в Telegram</span>
+                </a>
+                <button onclick="copyShareText()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold shadow-sm transition flex items-center justify-center space-x-2">
+                    <i data-lucide="copy" class="w-5 h-5"></i>
+                    <span>Скопировать текст отчёта</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- iOS INSTALL INSTRUCTIONS MODAL -->
+    <div id="ios-install-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden px-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full shadow-2xl overflow-hidden" id="ios-install-container">
+            <div class="p-5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-emerald-500"></i>
+                    <span>Установка на iPhone/iPad</span>
+                </h3>
+                <button onclick="closeIosInstallModal()" class="text-slate-400 hover:text-slate-600 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm text-slate-700">
+                <div class="flex items-start space-x-3">
+                    <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">1</span>
+                    <p>Откройте это приложение в браузере <b>Safari</b> и нажмите кнопку <b>«Поделиться»</b> <i data-lucide="upload" class="w-4 h-4 inline"></i> внизу экрана.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">2</span>
+                    <p>Прокрутите список вниз и выберите <b>«На экран „Домой“»</b>.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+                    <p>Нажмите <b>«Добавить»</b> — иконка «Умный Склад» появится на главном экране.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PRODUCT MODAL -->
+    <div id="edit-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden px-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full shadow-2xl overflow-hidden transform scale-95 transition-all duration-200" id="modal-container">
+            <div class="p-5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                    <i data-lucide="edit-3" class="w-5 h-5 text-emerald-500"></i>
+                    <span>Редактировать товар</span>
+                </h3>
+                <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="saveProductEdit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="edit-product-old-sku">
+                <div>
+                    <label for="edit-product-sku" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Артикул / SKU</label>
+                    <input type="text" id="edit-product-sku" required class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label for="edit-product-name" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Наименование товара</label>
+                    <input type="text" id="edit-product-name" required class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label for="edit-product-min-stock" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Мин. запас</label>
+                    <input type="number" id="edit-product-min-stock" min="0" required class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="pt-2 flex justify-end space-x-3">
+                    <button type="button" onclick="closeEditModal()" class="px-4 py-2 border border-slate-200 text-slate-600 rounded-xl text-sm font-semibold hover:bg-slate-50 transition">
+                        Отмена
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-bold shadow-sm transition">
+                        Сохранить изменения
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT SYSTEM LOGIC -->
+    <script>
+        const demoProducts = [
+            { sku: "A-01", name: "Коробки для WB", minStock: 100 },
+            { sku: "A-03", name: "Скотч Осторожно Хрупкое", minStock: 8 },
+            { sku: "A-04", name: "Наклейки для AVITO", minStock: 5 },
+            { sku: "A-05", name: "Наклейки для WB / Ozon", minStock: 5 },
+            { sku: "A-06", name: "Пленка 250", minStock: 36 },
+            { sku: "A-07", name: "Пленка 500", minStock: 18 },
+            { sku: "A-08", name: "Скотч Прозрачный", minStock: 8 }
+        ];
+
+        const demoTransactions = [
+            // A-01: In: 700, Out: 323, Balance: 377
+            { id: "tr-101", date: "2026-07-10", sku: "A-01", type: "приход", quantity: 700, comment: "Стартовая поставка" },
+            { id: "tr-102", date: "2026-07-12", sku: "A-01", type: "расход", quantity: 323, comment: "Отгрузка заказов Wildberries" },
+            
+            // A-03: In: 144, Out: 24, Balance: 120
+            { id: "tr-103", date: "2026-07-11", sku: "A-03", type: "приход", quantity: 144, comment: "Поступление скотча" },
+            { id: "tr-104", date: "2026-07-13", sku: "A-03", type: "расход", quantity: 24, comment: "Упаковка хрупкого товара" },
+            
+            // A-04: In: 38, Out: 8, Balance: 30
+            { id: "tr-105", date: "2026-07-09", sku: "A-04", type: "приход", quantity: 38, comment: "Печать наклеек" },
+            { id: "tr-106", date: "2026-07-14", sku: "A-04", type: "расход", quantity: 8, comment: "Маркировка посылок Авито" },
+            
+            // A-05: In: 150, Out: 20, Balance: 130
+            { id: "tr-107", date: "2026-07-10", sku: "A-05", type: "приход", quantity: 150, comment: "Закупка этикеток" },
+            { id: "tr-108", date: "2026-07-15", sku: "A-05", type: "расход", quantity: 20, comment: "Отгрузка на склад Коледино" },
+            
+            // A-06: In: 201, Out: 103, Balance: 98
+            { id: "tr-109", date: "2026-07-08", sku: "A-06", type: "приход", quantity: 201, comment: "Поставка пленки 250" },
+            { id: "tr-110", date: "2026-07-14", sku: "A-06", type: "расход", quantity: 103, comment: "Обмотка паллет" },
+            
+            // A-07: In: 151, Out: 94, Balance: 57
+            { id: "tr-111", date: "2026-07-08", sku: "A-07", type: "приход", quantity: 151, comment: "Поставка пленки 500" },
+            { id: "tr-112", date: "2026-07-15", sku: "A-07", type: "расход", quantity: 94, comment: "Списание под крупную отгрузку" },
+            
+            // A-08: In: 129, Out: 87, Balance: 42
+            { id: "tr-113", date: "2026-07-10", sku: "A-08", type: "приход", quantity: 129, comment: "Коробка скотча прозрачного" },
+            { id: "tr-114", date: "2026-07-16", sku: "A-08", type: "расход", quantity: 87, comment: "Упаковочные работы" }
+        ];
+
+        // STATE VARIABLES
+        let products = [];
+        let transactions = [];
+        let deferredPrompt;
+
+        // PWA SERVICE WORKER REGISTER
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
+                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', e => {});
+                `;
+                const blob = new Blob([swCode], {type: 'application/javascript'});
+                navigator.serviceWorker.register(URL.createObjectURL(blob))
+                    .then(reg => console.log('Service Worker зарегистрирован!', reg))
+                    .catch(err => console.log('Ошибка SW:', err));
+            });
+        }
+
+        // PWA INSTALL TRIGGER
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById("btn-install-pwa");
+            if (btn) btn.classList.remove("hidden");
+        });
+
+        function isIOS() {
+            return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        function isStandalone() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        async function triggerPWAInstall() {
+            if (isStandalone()) {
+                showToast("Приложение уже установлено на этом устройстве!");
+                return;
+            }
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log("Install outcome:", outcome);
+                deferredPrompt = null;
+                const btn = document.getElementById("btn-install-pwa");
+                if (btn) btn.classList.add("hidden");
+                return;
+            }
+            if (isIOS()) {
+                openIosInstallModal();
+                return;
+            }
+            showToast("Откройте меню браузера (⋮) и выберите «Установить приложение» / «Добавить на главный экран».");
+        }
+
+        function openIosInstallModal() {
+            document.getElementById("ios-install-modal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+        function closeIosInstallModal() {
+            document.getElementById("ios-install-modal").classList.add("hidden");
+        }
+
+        // MOBILE "MORE" BOTTOM SHEET
+        function openMoreSheet() {
+            document.getElementById("more-sheet-backdrop").classList.remove("hidden");
+            const sheet = document.getElementById("more-sheet");
+            sheet.classList.remove("hidden");
+            requestAnimationFrame(() => sheet.classList.remove("translate-y-full"));
+            lucide.createIcons();
+        }
+        function closeMoreSheet() {
+            const sheet = document.getElementById("more-sheet");
+            sheet.classList.add("translate-y-full");
+            document.getElementById("more-sheet-backdrop").classList.add("hidden");
+        }
+
+        // SHARE REPORT VIA MESSENGER (Web Share API with fallback)
+        let lastShareText = "";
+
+        function buildInventoryReportText() {
+            const { inventory, totals } = calculateInventory();
+            const dateStr = new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: 'long', year: 'numeric' });
+
+            let text = `📦 Отчёт по складу — ${dateStr}\n\n`;
+            text += `Всего товаров: ${totals.totalProducts}\n`;
+            text += `Остаток на складе: ${totals.totalStock} шт\n`;
+            text += `⚠️ Пора заказать: ${totals.needReorder}\n`;
+            text += `🔴 Критический запас: ${totals.critical}\n\n`;
+            text += `— — — — — — — — —\n`;
+
+            inventory
+                .slice()
+                .sort((a, b) => {
+                    const order = { "Критический запас": 0, "Пора заказать": 1, "В норме": 2 };
+                    return order[a.status] - order[b.status];
+                })
+                .forEach(item => {
+                    const icon = item.status === 'В норме' ? '🟢' : item.status === 'Пора заказать' ? '🟡' : '🔴';
+                    text += `${icon} ${item.name} (${item.sku}): ${item.balance} шт\n`;
+                });
+
+            text += `\nОтчёт сформирован в приложении «Умный Склад»`;
+            return text;
+        }
+
+        async function shareReport() {
+            const text = buildInventoryReportText();
+            lastShareText = text;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: 'Отчёт по складу', text });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return; // user cancelled, do nothing
+                    // fall through to manual fallback on other errors
+                }
+            }
+            openShareModal(text);
+        }
+
+        function openShareModal(text) {
+            const encoded = encodeURIComponent(text);
+            document.getElementById("share-whatsapp").href = `https://wa.me/?text=${encoded}`;
+            document.getElementById("share-telegram").href = `https://t.me/share/url?url=&text=${encoded}`;
+
+            const modal = document.getElementById("share-modal");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                document.getElementById("share-modal-container").classList.remove("scale-95");
+                document.getElementById("share-modal-container").classList.add("scale-100");
+            }, 10);
+            lucide.createIcons();
+        }
+
+        function closeShareModal() {
+            document.getElementById("share-modal-container").classList.remove("scale-100");
+            document.getElementById("share-modal-container").classList.add("scale-95");
+            setTimeout(() => {
+                document.getElementById("share-modal").classList.add("hidden");
+            }, 150);
+        }
+
+        async function copyShareText() {
+            try {
+                await navigator.clipboard.writeText(lastShareText);
+                showToast("Текст отчёта скопирован в буфер обмена!");
+            } catch (err) {
+                showToast("Не удалось скопировать текст.", true);
+            }
+            closeShareModal();
+        }
+
+        // ON LOAD INITIALIZATION
+        window.addEventListener("DOMContentLoaded", () => {
+            initDatabase();
+            switchTab('dashboard');
+            
+            const todayStr = new Date().toISOString().substring(0, 10);
+            document.getElementById("tr_date").value = todayStr;
+            document.getElementById("recount_date").value = todayStr;
+            
+            setInterval(updateClock, 1000);
+            updateClock();
+            
+            lucide.createIcons();
+        });
+
+        function updateClock() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById("datetime").textContent = new Date().toLocaleDateString('ru-RU', options);
+        }
+
+        function initDatabase() {
+            const savedProducts = localStorage.getItem("inventory_products");
+            const savedTransactions = localStorage.getItem("inventory_transactions");
+
+            if (savedProducts && savedTransactions) {
+                products = JSON.parse(savedProducts);
+                transactions = JSON.parse(savedTransactions);
+            } else {
+                products = [...demoProducts];
+                transactions = [...demoTransactions];
+                saveToLocalStorage();
+            }
+            updateDropdowns();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem("inventory_products", JSON.stringify(products));
+            localStorage.setItem("inventory_transactions", JSON.stringify(transactions));
+        }
+
+        function updateDropdowns() {
+            const selectEl = document.getElementById("tr_product");
+            const selectRecount = document.getElementById("recount_product");
+            selectEl.innerHTML = "";
+            selectRecount.innerHTML = "";
+            
+            products.forEach(p => {
+                const opt = document.createElement("option");
+                opt.value = p.sku;
+                opt.textContent = `[${p.sku}] ${p.name}`;
+                selectEl.appendChild(opt);
+
+                const opt2 = opt.cloneNode(true);
+                selectRecount.appendChild(opt2);
+            });
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+
+            document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+
+            // Sync active state across desktop sidebar + mobile bottom tab bar
+            document.querySelectorAll('.nav-btn[data-tab]').forEach(el => {
+                el.classList.toggle("is-active", el.dataset.tab === tabId);
+            });
+
+            // "Ещё" mobile button lights up for tabs living inside the sheet
+            const moreBtn = document.getElementById("btn-more-mobile");
+            if (moreBtn) {
+                const inMoreSheet = (tabId === 'catalog' || tabId === 'backup');
+                moreBtn.classList.toggle("is-active", inMoreSheet);
+            }
+
+            const titles = {
+                dashboard: "Сводная таблица склада",
+                transactions: "Ввод остатков и приходов",
+                catalog: "Управление пороговыми значениями (Мин. запас)",
+                history: "История складских операций",
+                analytics: "Недельная аналитика расхода",
+                backup: "Управление базой данных и резервное копирование"
+            };
+            document.getElementById("current-title").textContent = titles[tabId] || "Умный Склад";
+
+            if (tabId === 'dashboard') {
+                renderDashboardTable();
+            } else if (tabId === 'catalog') {
+                renderCatalogTable();
+            } else if (tabId === 'history') {
+                renderHistoryTable();
+            } else if (tabId === 'analytics') {
+                renderWeeklyAnalytics();
+            }
+        }
+
+        function switchFormSubTab(subTabId) {
+            document.getElementById("form-sub-recount").classList.add("hidden");
+            document.getElementById("form-sub-manual").classList.add("hidden");
+            
+            document.getElementById("btn-sub-recount").className = "flex-1 py-2.5 rounded-lg text-sm font-bold transition flex items-center justify-center space-x-2 text-slate-600 hover:text-slate-900";
+            document.getElementById("btn-sub-manual").className = "flex-1 py-2.5 rounded-lg text-sm font-bold transition flex items-center justify-center space-x-2 text-slate-600 hover:text-slate-900";
+
+            document.getElementById(`form-sub-${subTabId}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`btn-sub-${subTabId}`);
+            activeBtn.className = "flex-1 py-2.5 rounded-lg text-sm font-bold transition flex items-center justify-center space-x-2 bg-white text-slate-900 shadow-sm";
+        }
+
+        function calculateInventory() {
+            const inventory = {};
+            
+            products.forEach(p => {
+                inventory[p.sku] = {
+                    sku: p.sku,
+                    name: p.name,
+                    minStock: parseInt(p.minStock) || 0,
+                    inbound: 0,
+                    outbound: 0,
+                    balance: 0,
+                    status: ""
+                };
+            });
+
+            transactions.forEach(tr => {
+                const item = inventory[tr.sku];
+                if (item) {
+                    const qty = parseInt(tr.quantity) || 0;
+                    if (tr.type === 'приход') {
+                        item.inbound += qty;
+                    } else if (tr.type === 'расход') {
+                        item.outbound += qty;
+                    }
+                }
+            });
+
+            let totalStock = 0;
+            let needReorderCount = 0;
+            let criticalCount = 0;
+
+            Object.values(inventory).forEach(item => {
+                item.balance = item.inbound - item.outbound;
+                totalStock += item.balance;
+
+                if (item.balance <= 0) {
+                    item.status = "Критический запас";
+                    criticalCount++;
+                } else if (item.balance <= (item.minStock * 0.2)) {
+                    item.status = "Критический запас";
+                    criticalCount++;
+                } else if (item.balance <= item.minStock) {
+                    item.status = "Пора заказать";
+                    needReorderCount++;
+                } else {
+                    item.status = "В норме";
+                }
+            });
+
+            return {
+                inventory: Object.values(inventory),
+                totals: {
+                    totalProducts: products.length,
+                    totalStock: totalStock,
+                    needReorder: needReorderCount,
+                    critical: criticalCount
+                }
+            };
+        }
+
+        function renderDashboardTable() {
+            const data = calculateInventory();
+            const items = data.inventory;
+            const totals = data.totals;
+
+            document.getElementById("stat-total-products").textContent = totals.totalProducts;
+            document.getElementById("stat-total-stock").textContent = totals.totalStock.toLocaleString('ru-RU') + " шт";
+            document.getElementById("stat-need-reorder").textContent = totals.needReorder;
+            document.getElementById("stat-critical-stock").textContent = totals.critical;
+
+            const query = document.getElementById("dashboard-search").value.toLowerCase();
+            const filter = document.getElementById("dashboard-filter").value;
+
+            const tbody = document.getElementById("dashboard-tbody");
+            tbody.innerHTML = "";
+
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const matchesQuery = item.sku.toLowerCase().includes(query) || item.name.toLowerCase().includes(query);
+                
+                let matchesFilter = true;
+                if (filter === 'norm' && item.status !== 'В норме') matchesFilter = false;
+                if (filter === 'reorder' && item.status !== 'Пора заказать') matchesFilter = false;
+                if (filter === 'critical' && item.status !== 'Критический запас') matchesFilter = false;
+
+                if (matchesQuery && matchesFilter) {
+                    visibleCount++;
+                    const row = document.createElement("tr");
+                    row.className = "hover:bg-slate-50/75 transition";
+
+                    let statusBadge = "";
+                    if (item.status === 'В норме') {
+                        statusBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 shadow-sm border border-emerald-200">
+                                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 animate-pulse"></span>
+                                            В норме
+                                       </span>`;
+                    } else if (item.status === 'Пора заказать') {
+                        statusBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 shadow-sm border border-amber-200">
+                                            <span class="w-1.5 h-1.5 bg-amber-500 rounded-full mr-1.5"></span>
+                                            Пора заказать
+                                       </span>`;
+                    } else {
+                        statusBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 shadow-sm border border-rose-200">
+                                            <span class="w-1.5 h-1.5 bg-rose-600 rounded-full mr-1.5 animate-bounce"></span>
+                                            Критический запас
+                                       </span>`;
+                    }
+
+                    let balanceClass = "font-bold text-center py-3 px-3 sm:px-4 ";
+                    if (item.balance <= 0) balanceClass += "text-rose-600";
+                    else if (item.balance <= item.minStock) balanceClass += "text-amber-600";
+                    else balanceClass += "text-slate-800";
+
+                    row.innerHTML = `
+                        <td class="py-3 px-3 sm:px-4 font-semibold text-slate-500">${item.sku}</td>
+                        <td class="py-3 px-3 sm:px-4 font-medium text-slate-800">${item.name}</td>
+                        <td class="py-3 px-3 sm:px-4 text-center text-slate-600 hidden sm:table-cell">${item.minStock}</td>
+                        <td class="py-3 px-3 sm:px-4 text-center text-emerald-700 bg-emerald-50/20 font-medium hidden md:table-cell">${item.inbound}</td>
+                        <td class="py-3 px-3 sm:px-4 text-center text-rose-700 bg-rose-50/10 font-medium hidden md:table-cell">${item.outbound}</td>
+                        <td class="${balanceClass} bg-slate-50/30">${item.balance}</td>
+                        <td class="py-3 px-3 sm:px-4 text-center">${statusBadge}</td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            });
+
+            if (visibleCount === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-12 text-center text-slate-400 font-medium">
+                            <i data-lucide="package-open" class="w-12 h-12 mx-auto mb-2 text-slate-300"></i>
+                            Товары не найдены
+                        </td>
+                    </tr>
+                `;
+                lucide.createIcons();
+            }
+        }
+
+        function openQuickTransaction(type) {
+            switchTab('transactions');
+            if (type === 'остаток') {
+                switchFormSubTab('recount');
+            } else if (type === 'приход') {
+                switchFormSubTab('manual');
+                document.querySelector('input[name="tr_type"][value="приход"]').checked = true;
+                toggleFormStyles();
+            }
+        }
+
+        function handleRecountSubmit(e) {
+            e.preventDefault();
+            const sku = document.getElementById("recount_product").value;
+            const actualQty = parseInt(document.getElementById("recount_qty").value);
+            const date = document.getElementById("recount_date").value;
+            const comment = document.getElementById("recount_comment").value.trim() || "Инвентаризация (пересчет)";
+
+            if (!sku || isNaN(actualQty) || !date) {
+                showToast("Заполните обязательные поля!", true);
+                return;
+            }
+
+            const data = calculateInventory();
+            const item = data.inventory.find(i => i.sku === sku);
+            const currentSystemBalance = item ? item.balance : 0;
+
+            const diff = currentSystemBalance - actualQty;
+
+            let trType = "";
+            let quantity = 0;
+            let finalComment = comment;
+
+            if (diff > 0) {
+                trType = "расход";
+                quantity = diff;
+                finalComment += ` (Авто-расчет ухода: -${diff} шт)`;
+            } else if (diff < 0) {
+                trType = "приход";
+                quantity = Math.abs(diff);
+                finalComment += ` (Авто-приход излишков: +${quantity} шт)`;
+            } else {
+                showToast("Фактический остаток совпадает с системным. Корректировка не требуется!");
+                document.getElementById("recount_qty").value = "";
+                return;
+            }
+
+            const newTr = {
+                id: "tr-" + Date.now(),
+                date,
+                sku,
+                type: trType,
+                quantity,
+                comment: finalComment
+            };
+
+            transactions.unshift(newTr);
+            saveToLocalStorage();
+            showToast(`Фактический остаток зафиксирован! Программа записала ${trType === 'расход' ? 'уход (-' : 'приход (+'}${quantity} шт)`);
+            
+            document.getElementById("recount_qty").value = "";
+            document.getElementById("recount_comment").value = "";
+            
+            switchTab('dashboard');
+        }
+
+        function handleTransactionSubmit(e) {
+            e.preventDefault();
+            const trType = document.querySelector('input[name="tr_type"]:checked').value;
+            const sku = document.getElementById("tr_product").value;
+            const quantity = parseInt(document.getElementById("tr_quantity").value);
+            const date = document.getElementById("tr_date").value;
+            const comment = document.getElementById("tr_comment").value.trim() || (trType === 'приход' ? "Ручной ввод прихода" : "Продажи / Уход");
+
+            if (!sku || isNaN(quantity) || !date) {
+                showToast("Заполните обязательные поля!", true);
+                return;
+            }
+
+            const newTr = {
+                id: "tr-" + Date.now(),
+                date,
+                sku,
+                type: trType,
+                quantity,
+                comment
+            };
+
+            transactions.unshift(newTr);
+            saveToLocalStorage();
+            showToast(trType === 'приход' ? `Поступление +${quantity} шт записано!` : `Списание -${quantity} шт записано!`);
+            
+            document.getElementById("tr_quantity").value = "";
+            document.getElementById("tr_comment").value = "";
+            
+            switchTab('dashboard');
+        }
+
+        function toggleFormStyles() {
+            const trType = document.querySelector('input[name="tr_type"]:checked').value;
+            const labelInbound = document.getElementById("label-type-inbound");
+            const labelOutbound = document.getElementById("label-type-outbound");
+            const outboundIcon = document.getElementById("outbound-icon");
+            const outboundText = document.getElementById("outbound-text");
+
+            if (trType === 'приход') {
+                labelInbound.className = "border-2 border-emerald-500 bg-emerald-50/20 rounded-xl p-4 flex items-center justify-center cursor-pointer transition select-none hover:bg-emerald-50/40";
+                labelOutbound.className = "border-2 border-slate-200 bg-white rounded-xl p-4 flex items-center justify-center cursor-pointer transition select-none hover:bg-slate-50";
+                outboundIcon.className = "w-6 h-6 text-slate-400 mx-auto mb-1";
+                outboundText.className = "block font-bold text-sm text-slate-600";
+            } else {
+                labelInbound.className = "border-2 border-slate-200 bg-white rounded-xl p-4 flex items-center justify-center cursor-pointer transition select-none hover:bg-slate-50";
+                labelOutbound.className = "border-2 border-rose-500 bg-rose-50/20 rounded-xl p-4 flex items-center justify-center cursor-pointer transition select-none hover:bg-rose-50/40";
+                outboundIcon.className = "w-6 h-6 text-rose-600 mx-auto mb-1";
+                outboundText.className = "block font-bold text-sm text-rose-800";
+            }
+        }
+
+        function renderCatalogTable() {
+            const tbody = document.getElementById("catalog-tbody");
+            tbody.innerHTML = "";
+
+            products.forEach(p => {
+                const row = document.createElement("tr");
+                row.className = "hover:bg-slate-50 transition";
+                row.innerHTML = `
+                    <td class="py-4 px-6 font-semibold text-slate-500">${p.sku}</td>
+                    <td class="py-4 px-6 font-medium text-slate-800">${p.name}</td>
+                    <td class="py-4 px-6 text-center">
+                        <div class="flex items-center justify-center space-x-2">
+                            <span class="font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg">${p.minStock} шт</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-6 text-center">
+                        <div class="flex items-center justify-center space-x-2">
+                            <button onclick="openEditModal('${p.sku}')" class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition" title="Редактировать">
+                                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteProduct('${p.sku}')" class="text-rose-600 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 p-2 rounded-lg transition" title="Удалить">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+
+        function handleProductSubmit(e) {
+            e.preventDefault();
+            const sku = document.getElementById("p_sku").value.trim().toUpperCase();
+            const name = document.getElementById("p_name").value.trim();
+            const minStock = parseInt(document.getElementById("p_min_stock").value);
+
+            if (products.some(p => p.sku === sku)) {
+                alert(`Товар с артикулом ${sku} уже существует!`);
+                return;
+            }
+
+            const newProduct = { sku, name, minStock };
+            products.push(newProduct);
+            saveToLocalStorage();
+            updateDropdowns();
+            renderCatalogTable();
+            showToast(`Товар ${name} добавлен в каталог!`);
+
+            document.getElementById("p_sku").value = "";
+            document.getElementById("p_name").value = "";
+            document.getElementById("p_min_stock").value = "";
+        }
+
+        function deleteProduct(sku) {
+            const product = products.find(p => p.sku === sku);
+            if (!product) return;
+
+            const hasOps = transactions.some(t => t.sku === sku);
+            let confirmMsg = `Вы уверены, что хотите удалить товар "${product.name}"?`;
+            if (hasOps) {
+                confirmMsg += `\nВНИМАНИЕ: Это также удалит ВСЕ связанные операции (${transactions.filter(t => t.sku === sku).length} шт.) из истории!`;
+            }
+
+            if (confirm(confirmMsg)) {
+                products = products.filter(p => p.sku !== sku);
+                transactions = transactions.filter(t => t.sku !== sku);
+                saveToLocalStorage();
+                updateDropdowns();
+                renderCatalogTable();
+                showToast(`Товар "${product.name}" успешно удален.`);
+            }
+        }
+
+        function openEditModal(sku) {
+            const p = products.find(p => p.sku === sku);
+            if (!p) return;
+
+            document.getElementById("edit-product-old-sku").value = p.sku;
+            document.getElementById("edit-product-sku").value = p.sku;
+            document.getElementById("edit-product-name").value = p.name;
+            document.getElementById("edit-product-min-stock").value = p.minStock;
+
+            const modal = document.getElementById("edit-modal");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                document.getElementById("modal-container").classList.remove("scale-95");
+                document.getElementById("modal-container").classList.add("scale-100");
+            }, 10);
+            lucide.createIcons();
+        }
+
+        function closeEditModal() {
+            document.getElementById("modal-container").classList.remove("scale-100");
+            document.getElementById("modal-container").classList.add("scale-95");
+            setTimeout(() => {
+                document.getElementById("edit-modal").classList.add("hidden");
+            }, 150);
+        }
+
+        function saveProductEdit(e) {
+            e.preventDefault();
+            const oldSku = document.getElementById("edit-product-old-sku").value;
+            const newSku = document.getElementById("edit-product-sku").value.trim().toUpperCase();
+            const name = document.getElementById("edit-product-name").value.trim();
+            const minStock = parseInt(document.getElementById("edit-product-min-stock").value);
+
+            if (oldSku !== newSku && products.some(p => p.sku === newSku)) {
+                alert(`Другой товар уже использует артикул ${newSku}!`);
+                return;
+            }
+
+            const p = products.find(p => p.sku === oldSku);
+            if (p) {
+                p.sku = newSku;
+                p.name = name;
+                p.minStock = minStock;
+            }
+
+            if (oldSku !== newSku) {
+                transactions.forEach(t => {
+                    if (t.sku === oldSku) t.sku = newSku;
+                });
+            }
+
+            saveToLocalStorage();
+            updateDropdowns();
+            renderCatalogTable();
+            closeEditModal();
+            showToast("Товар успешно отредактирован!");
+        }
+
+        function renderHistoryTable() {
+            const tbody = document.getElementById("history-tbody");
+            tbody.innerHTML = "";
+
+            const filterType = document.getElementById("history-filter-type").value;
+            let displayList = transactions;
+
+            if (filterType !== 'all') {
+                displayList = transactions.filter(t => t.type === filterType);
+            }
+
+            displayList.forEach(t => {
+                const product = products.find(p => p.sku === t.sku);
+                const pName = product ? product.name : `<span class="text-rose-500 italic">[Удаленный товар]</span>`;
+                
+                const typeBadge = t.type === 'приход' 
+                    ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2 py-0.5 rounded-full border border-emerald-200">+ Приход</span>`
+                    : `<span class="bg-rose-100 text-rose-800 text-xs font-semibold px-2 py-0.5 rounded-full border border-rose-200">- Расход</span>`;
+
+                const qtyClass = t.type === 'приход' ? "font-bold text-emerald-600 text-center" : "font-bold text-rose-600 text-center";
+                const row = document.createElement("tr");
+                row.className = "hover:bg-slate-50 transition";
+                row.innerHTML = `
+                    <td class="py-3 px-3 sm:px-4 text-slate-500 text-xs">${new Date(t.date).toLocaleDateString('ru-RU')}</td>
+                    <td class="py-3 px-3 sm:px-4 font-semibold text-slate-500 hidden sm:table-cell">${t.sku}</td>
+                    <td class="py-3 px-3 sm:px-4 font-medium text-slate-800">${pName}</td>
+                    <td class="py-3 px-3 sm:px-4 text-center">${typeBadge}</td>
+                    <td class="${qtyClass} py-3 px-3 sm:px-4">${t.quantity} шт</td>
+                    <td class="py-3 px-3 sm:px-4 text-slate-500 text-xs italic hidden md:table-cell">${t.comment || ""}</td>
+                    <td class="py-3 px-3 sm:px-4 text-center">
+                        <button onclick="deleteTransaction('${t.id}')" class="text-rose-500 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            if (displayList.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-12 text-center text-slate-400 font-medium">
+                            <i data-lucide="history" class="w-12 h-12 mx-auto mb-2 text-slate-300"></i>
+                            История операций пуста
+                        </td>
+                    </tr>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function deleteTransaction(id) {
+            const tr = transactions.find(t => t.id === id);
+            if (!tr) return;
+
+            if (confirm(`Вы уверены, что хотите отменить эту операцию (${tr.type === 'приход' ? 'приход' : 'расход'} на ${tr.quantity} шт)?`)) {
+                transactions = transactions.filter(t => t.id !== id);
+                saveToLocalStorage();
+                renderHistoryTable();
+                showToast("Операция отменена, остаток пересчитан!");
+            }
+        }
+
+        // TAB 5: WEEKLY EXPENSE ANALYTICS LOGIC
+        function getWeeklyAnalytics() {
+            const currentDate = new Date();
+            const msInDay = 24 * 60 * 60 * 1000;
+            
+            const analytics = {};
+            
+            products.forEach(p => {
+                analytics[p.sku] = {
+                    sku: p.sku,
+                    name: p.name,
+                    thisWeek: 0,
+                    lastWeek: 0,
+                    totalExpense: 0,
+                    avgWeekly: 0
+                };
+            });
+
+            let minDate = new Date();
+            let hasExpenses = false;
+
+            transactions.forEach(tr => {
+                if (tr.type !== 'расход') return;
+                hasExpenses = true;
+                const trDate = new Date(tr.date);
+                if (trDate < minDate) minDate = trDate;
+            });
+
+            const timespanDays = Math.max(1, Math.round((currentDate - minDate) / msInDay));
+            const totalWeeks = Math.max(1, timespanDays / 7);
+
+            transactions.forEach(tr => {
+                if (tr.type !== 'расход') return;
+                
+                const item = analytics[tr.sku];
+                if (!item) return;
+
+                const trDate = new Date(tr.date);
+                const diffDays = Math.round((currentDate - trDate) / msInDay);
+                const qty = parseInt(tr.quantity) || 0;
+
+                item.totalExpense += qty;
+
+                if (diffDays <= 7) {
+                    item.thisWeek += qty;
+                } else if (diffDays > 7 && diffDays <= 14) {
+                    item.lastWeek += qty;
+                }
+            });
+
+            products.forEach(p => {
+                const item = analytics[p.sku];
+                item.avgWeekly = Math.round(item.totalExpense / totalWeeks);
+                if (item.avgWeekly === 0 && item.totalExpense > 0) {
+                    item.avgWeekly = Math.round(item.totalExpense) || 5;
+                }
+                if (item.avgWeekly === 0) {
+                    item.avgWeekly = 5; // Default average fallback
+                }
+            });
+
+            return analytics;
+        }
+
+        function renderWeeklyAnalytics() {
+            const inventoryData = calculateInventory().inventory;
+            const analyticsData = getWeeklyAnalytics();
+
+            const tbody = document.getElementById("analytics-tbody");
+            tbody.innerHTML = "";
+
+            inventoryData.forEach(item => {
+                const analytics = analyticsData[item.sku] || { thisWeek: 0, lastWeek: 0, avgWeekly: 5 };
+                const weeksLeft = analytics.avgWeekly > 0 ? (item.balance / analytics.avgWeekly).toFixed(1) : 99;
+                
+                let forecastBadge = "";
+                if (item.balance <= 0) {
+                    forecastBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                                        Запас исчерпан!
+                                     </span>`;
+                } else if (weeksLeft < 1) {
+                    forecastBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                                        Критично: ${weeksLeft} нед.
+                                     </span>`;
+                } else if (weeksLeft <= 2) {
+                    forecastBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                                        Пора заказать: ${weeksLeft} нед.
+                                     </span>`;
+                } else {
+                    forecastBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                        Безопасно: ${weeksLeft} нед.
+                                     </span>`;
+                }
+
+                const row = document.createElement("tr");
+                row.className = "hover:bg-slate-50 transition text-slate-700";
+                row.innerHTML = `
+                    <td class="py-3 px-3 sm:px-4 font-semibold text-slate-500 hidden sm:table-cell">${item.sku}</td>
+                    <td class="py-3 px-3 sm:px-4 font-medium text-slate-800">${item.name}</td>
+                    <td class="py-3 px-3 sm:px-4 text-center font-semibold bg-indigo-50/20 text-indigo-950">${analytics.thisWeek} шт</td>
+                    <td class="py-3 px-3 sm:px-4 text-center text-slate-400 hidden md:table-cell">${analytics.lastWeek} шт</td>
+                    <td class="py-3 px-3 sm:px-4 text-center font-bold text-emerald-700 bg-emerald-50/10 hidden sm:table-cell">${analytics.avgWeekly} шт</td>
+                    <td class="py-3 px-3 sm:px-4 text-center font-medium">${item.balance} шт</td>
+                    <td class="py-3 px-3 sm:px-4 text-center">${forecastBadge}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Render visual comparison charts
+            const progressContainer = document.getElementById("analytics-progress-container");
+            progressContainer.innerHTML = "";
+
+            inventoryData.forEach(item => {
+                const analytics = analyticsData[item.sku] || { thisWeek: 0, lastWeek: 0, avgWeekly: 5 };
+                const maxExpense = Math.max(...Object.values(analyticsData).map(a => a.thisWeek), 100);
+                const pct = Math.round((analytics.thisWeek / maxExpense) * 100);
+
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "p-3 border border-slate-100 rounded-xl bg-slate-50/50";
+                itemDiv.innerHTML = `
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-700">${item.name} (${item.sku})</span>
+                        <span class="text-slate-500">Уход за 7 дней: <b>${analytics.thisWeek} шт</b></span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden flex">
+                        <div class="bg-indigo-600 h-3.5 rounded-full transition-all duration-500" style="width: ${Math.max(pct, 4)}%"></div>
+                    </div>
+                    <div class="text-[10px] text-slate-400 mt-1 flex justify-between">
+                        <span>Прошлая неделя: ${analytics.lastWeek} шт</span>
+                        <span>Ср. темп: ${analytics.avgWeekly} шт / нед.</span>
+                    </div>
+                `;
+                progressContainer.appendChild(itemDiv);
+            });
+
+            // Render forecast charts
+            const forecastContainer = document.getElementById("analytics-forecast-container");
+            forecastContainer.innerHTML = "";
+
+            inventoryData.forEach(item => {
+                const analytics = analyticsData[item.sku] || { thisWeek: 0, lastWeek: 0, avgWeekly: 5 };
+                const weeksLeft = analytics.avgWeekly > 0 ? (item.balance / analytics.avgWeekly) : 0;
+                
+                let barColor = "bg-emerald-500";
+                if (weeksLeft <= 1) barColor = "bg-rose-500 animate-pulse";
+                else if (weeksLeft <= 2) barColor = "bg-amber-500";
+
+                const displayWidth = Math.min(Math.round((weeksLeft / 12) * 100), 100); // 12 weeks scale
+
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "p-3 border border-slate-100 rounded-xl bg-slate-50/50";
+                itemDiv.innerHTML = `
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-700">${item.name} (${item.sku})</span>
+                        <span class="text-slate-600">Хватит на: <b>${weeksLeft.toFixed(1)} нед.</b></span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                        <div class="${barColor} h-3 rounded-full transition-all duration-500" style="width: ${Math.max(displayWidth, 4)}%"></div>
+                    </div>
+                    <div class="text-[9px] text-slate-400 mt-1 uppercase tracking-wider font-semibold text-right">
+                        Остаток: ${item.balance} шт
+                    </div>
+                `;
+                forecastContainer.appendChild(itemDiv);
+            });
+
+            lucide.createIcons();
+        }
+
+        // GENERAL TOAST NOTIFICATION
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast");
+            const toastText = document.getElementById("toast-text");
+            const toastIcon = document.getElementById("toast-icon");
+
+            toastText.textContent = message;
+            
+            if (isError) {
+                toastIcon.innerHTML = `<i data-lucide="alert-circle" class="w-5 h-5 text-rose-500"></i>`;
+                toast.className = toast.className.replace("bg-slate-900", "bg-rose-900");
+            } else {
+                toastIcon.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>`;
+                toast.className = toast.className.replace("bg-rose-900", "bg-slate-900");
+            }
+            lucide.createIcons();
+
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3000);
+        }
+
+        // EXPORT/IMPORT BACKUP LOGIC
+        function downloadBackupJSON() {
+            const dataToBackup = {
+                products: products,
+                transactions: transactions,
+                exportDate: new Date().toISOString(),
+                version: "1.1"
+            };
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dataToBackup, null, 4));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `inventory_backup_${new Date().toISOString().substring(0, 10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("Резервная копия успешно скачана!");
+        }
+
+        function handleImportJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.transactions)) {
+                        if (confirm(`Вы действительно хотите импортировать данные? Это заменит текущие товары (${products.length} шт.) и операции (${transactions.length} шт.) на загруженные.`)) {
+                            products = parsed.products;
+                            transactions = parsed.transactions;
+                            saveToLocalStorage();
+                            updateDropdowns();
+                            showToast("База данных успешно восстановлена!");
+                            switchTab('dashboard');
+                        }
+                    } else {
+                        alert("Некорректный формат файла бэкапа.");
+                    }
+                } catch (err) {
+                    alert("Ошибка чтения файла: " + err.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function exportInventoryToCSV() {
+            const data = calculateInventory().inventory;
+            let csvContent = "\uFEFF";
+            csvContent += "Артикул;Наименование товара;Минимальный запас;Приход (шт);Расход (шт);Остаток (шт);Статус\r\n";
+
+            data.forEach(item => {
+                const row = [
+                    item.sku,
+                    `"${item.name.replace(/"/g, '""')}"`,
+                    item.minStock,
+                    item.inbound,
+                    item.outbound,
+                    item.balance,
+                    item.status
+                ];
+                csvContent += row.join(";") + "\r\n";
+            });
+
+            const encodedUri = encodeURI("data:text/csv;charset=utf-8," + csvContent);
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", encodedUri);
+            downloadAnchor.setAttribute("download", `Остатки_Склада_${new Date().toISOString().substring(0, 10)}.csv`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("Отчёт выгружен в формате CSV!");
+        }
+
+        function resetDatabaseToDemo() {
+            if (confirm("Вы уверены, что хотите сбросить ВСЕ текущие записи и вернуть начальные данные?")) {
+                products = [...demoProducts];
+                transactions = [...demoTransactions];
+                saveToLocalStorage();
+                updateDropdowns();
+                showToast("База успешно сброшена.");
+                switchTab('dashboard');
+            }
+        }
+    </script>
+</body>
+</html>
